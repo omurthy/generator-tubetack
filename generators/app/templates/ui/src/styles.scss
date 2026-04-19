@@ -1,0 +1,60 @@
+@import "primeicons/primeicons.css";
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+}
+
+// Sakai topbar actions eksik align-items
+.layout-topbar-actions {
+  align-items: center;
+}
+
+// Kullanıcı dropdown sarmalayıcısı
+.topbar-user-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  .topbar-user-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 200px;
+    background-color: var(--surface-card);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--content-border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+    z-index: 999;
+    overflow: hidden;
+
+    &.open { display: block; }
+
+    .user-email {
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary-color);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      font-size: 0.875rem;
+      color: var(--red-500);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+
+      &:hover { background-color: var(--surface-hover); }
+    }
+  }
+}

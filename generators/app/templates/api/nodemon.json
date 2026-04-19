@@ -1,0 +1,9 @@
+{
+  "watch": ["api", "config"],
+  "ext": "js,json",
+  "ignore": [
+    ".tmp/*",
+    "swagger/*",
+    "node_modules/*"
+  ]
+}

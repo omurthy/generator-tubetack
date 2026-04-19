@@ -1,0 +1,39 @@
+{
+  "name": "<%= projectName %>-api",
+  "private": true,
+  "version": "0.0.0",
+  "description": "<%= description %>",
+  "keywords": [],
+  "dependencies": {
+    "@sailshq/lodash": "^3.10.6",
+    "bcryptjs": "^3.0.3",
+    "firebase-admin": "^13.8.0",
+    "jsonwebtoken": "^9.0.3",
+    "sails": "^1.5.17",
+    "sails-hook-orm": "^4.0.3",
+    "sails-hook-sockets": "^3.0.0",
+    "sails-hook-swagger-generator": "^3.3.0",
+    "swagger-ui-dist": "^5.32.2"
+  },
+  "devDependencies": {
+    "eslint": "5.16.0",
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "NODE_ENV=production node app.js",
+    "test": "npm run lint && npm run custom-tests && echo 'Done.'",
+    "lint": "./node_modules/eslint/bin/eslint.js . --max-warnings=0 --report-unused-disable-directives && echo '✔  Your .js files look good.'",
+    "custom-tests": "echo \"(No other custom tests yet.)\" && echo"
+  },
+  "main": "app.js",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "author": "<%= authorName %>",
+  "license": "MIT",
+  "engines": {
+    "node": "^24.13"
+  }
+}

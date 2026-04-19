@@ -1,0 +1,100 @@
+<div class="login-page">
+
+  <!-- Sol panel: marka -->
+  <div class="login-brand">
+    <div class="brand-content">
+      <div class="brand-logo">
+        <i class="pi pi-play-circle"></i>
+      </div>
+      <h1><%= projectTitle %></h1>
+      <p><%= description %></p>
+    </div>
+  </div>
+
+  <!-- Sağ panel: form -->
+  <div class="login-form-panel">
+    <div class="login-box">
+
+      <div class="login-title">
+        <h2>Hesap oluştur</h2>
+        <span>Hemen ücretsiz kaydol</span>
+      </div>
+
+      @if (errorMessage()) {
+        <p-message severity="error" [text]="errorMessage()" styleClass="w-full" />
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <p-fluid>
+
+          <div class="field">
+            <label for="name">Ad Soyad</label>
+            <input
+              pInputText
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Adınız Soyadınız"
+              [class.ng-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+              [class.ng-dirty]="form.get('name')?.touched"
+            />
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <small class="error-hint">Ad en az 2 karakter olmalı.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="email">Email adresi</label>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="ornek@email.com"
+              [class.ng-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+              [class.ng-dirty]="form.get('email')?.touched"
+            />
+            @if (form.get('email')?.invalid && form.get('email')?.touched) {
+              <small class="error-hint">Geçerli bir email girin.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="password">Şifre</label>
+            <p-password
+              inputId="password"
+              formControlName="password"
+              placeholder="En az 6 karakter"
+              [feedback]="true"
+              [toggleMask]="true"
+              [fluid]="true"
+              [class.ng-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+            />
+            @if (form.get('password')?.invalid && form.get('password')?.touched) {
+              <small class="error-hint">Şifre en az 6 karakter olmalı.</small>
+            }
+          </div>
+
+          <p-button
+            type="submit"
+            label="Kayıt Ol"
+            icon="pi pi-user-plus"
+            [loading]="loading()"
+            [fluid]="true"
+            size="large"
+          />
+
+        </p-fluid>
+      </form>
+
+      <p-divider />
+
+      <p class="register-link">
+        Zaten hesabın var mı?
+        <a routerLink="/login">Giriş yap</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>

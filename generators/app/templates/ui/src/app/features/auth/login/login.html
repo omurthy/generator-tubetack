@@ -1,0 +1,86 @@
+<div class="login-page">
+
+  <!-- Sol panel: marka -->
+  <div class="login-brand">
+    <div class="brand-content">
+      <div class="brand-logo">
+        <i class="pi pi-play-circle"></i>
+      </div>
+      <h1><%= projectTitle %></h1>
+      <p><%= description %></p>
+    </div>
+  </div>
+
+  <!-- Sağ panel: form -->
+  <div class="login-form-panel">
+    <div class="login-box">
+
+      <div class="login-title">
+        <h2>Hoş geldin</h2>
+        <span>Devam etmek için giriş yap</span>
+      </div>
+
+      @if (errorMessage()) {
+        <p-message severity="error" [text]="errorMessage()" styleClass="w-full" />
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <p-fluid>
+
+          <div class="field">
+            <label for="email">Email adresi</label>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="ornek@email.com"
+              [class.ng-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+              [class.ng-dirty]="form.get('email')?.touched"
+            />
+            @if (form.get('email')?.invalid && form.get('email')?.touched) {
+              <small class="error-hint">Geçerli bir email girin.</small>
+            }
+          </div>
+
+          <div class="field">
+            <div class="password-label">
+              <label for="password">Şifre</label>
+            </div>
+            <p-password
+              inputId="password"
+              formControlName="password"
+              placeholder="Şifrenizi girin"
+              [feedback]="false"
+              [toggleMask]="true"
+              [fluid]="true"
+              [class.ng-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+            />
+            @if (form.get('password')?.invalid && form.get('password')?.touched) {
+              <small class="error-hint">Şifre en az 6 karakter olmalı.</small>
+            }
+          </div>
+
+          <p-button
+            type="submit"
+            label="Giriş Yap"
+            icon="pi pi-sign-in"
+            [loading]="loading()"
+            [fluid]="true"
+            size="large"
+          />
+
+        </p-fluid>
+      </form>
+
+      <p-divider />
+
+      <p class="register-link">
+        Hesabın yok mu?
+        <a routerLink="/register">Kayıt ol</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
